@@ -24,6 +24,43 @@ const createPropertyIntoDB = async (
   return property;
 };
 
+const getMyPropertiesFromDB = async (landlordId: string) => {
+  return prisma.property.findMany({
+    where: { landlordId },
+    include: {
+      category: true,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+};
+
+const getMyPropertyByIdFromDB = async (id: string, landlordId: string) => {
+  return prisma.property.findFirstOrThrow({
+    where: { id, landlordId },
+    include: {
+      category: true,
+    },
+  });
+};
+
+const getMyRentalRequestsFromDB = async (landlordId: string) => {
+  return prisma.rentalRequest.findMany({
+    where: {
+      property: { landlordId },
+    },
+    include: {
+      property: true,
+      tenant: {
+        omit: {
+          password: true,
+        },
+      },
+      payment: true,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+};
+
 const updatePropertyIntoDB = async(id:string,payload:any)=>{
   const updateProperty = await prisma.property.update({
     where: {id},
@@ -63,6 +100,9 @@ const updateRentalRequestStatusIntoDB = async (
 };
 
 export const LandlordPropertyService = {
+  getMyPropertiesFromDB,
+  getMyPropertyByIdFromDB,
+  getMyRentalRequestsFromDB,
     createPropertyIntoDB,
     updatePropertyIntoDB,
     deletePropertyFromDB,

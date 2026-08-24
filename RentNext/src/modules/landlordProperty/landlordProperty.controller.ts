@@ -2,6 +2,42 @@ import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
 import { LandlordPropertyService } from "./landlordProperty.service";
 
+const getMyProperties = catchAsync(async (req, res) => {
+  const result = await LandlordPropertyService.getMyPropertiesFromDB(req.user!.id);
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Properties retrieved successfully",
+    data: result,
+  });
+});
+
+const getMyRentalRequests = catchAsync(async (req, res) => {
+  const result = await LandlordPropertyService.getMyRentalRequestsFromDB(req.user!.id);
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Rental requests retrieved successfully",
+    data: result,
+  });
+});
+
+const getMyPropertyById = catchAsync(async (req, res) => {
+  const result = await LandlordPropertyService.getMyPropertyByIdFromDB(
+    req.params.id as string,
+    req.user!.id
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Property retrieved successfully",
+    data: result,
+  });
+});
+
 const createProperty = catchAsync(async (req, res) => {
   const result = await LandlordPropertyService.createPropertyIntoDB(
     req.body,
@@ -60,8 +96,11 @@ const updateRentalRequestStatus = catchAsync(async (req, res) => {
 
 
 export const LandlordPropertyController = {
-    createProperty,
-    updateProperty,
-    deleteProperty,
-    updateRentalRequestStatus
+  getMyProperties,
+  getMyPropertyById,
+  getMyRentalRequests,
+  createProperty,
+  updateProperty,
+  deleteProperty,
+  updateRentalRequestStatus
 };

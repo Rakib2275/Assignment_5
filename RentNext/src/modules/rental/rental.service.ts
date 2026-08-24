@@ -6,12 +6,18 @@ const createRentalRequestIntoDB = async (
   payload: ICreateRentalRequest,
   tenantId: string
 ) => {
+  const moveInDate = new Date(String(payload.moveInDate));
+
+  if (Number.isNaN(moveInDate.getTime())) {
+    throw new Error("Please provide a valid move-in date");
+  }
+
   const rentalRequest = await prisma.rentalRequest.create({
     data: {
     tenantId,
     propertyId: payload.propertyId,
     message: payload.message,
-    moveInDate: payload.moveInDate,
+    moveInDate,
     durationMonth: payload.durationMonth,
     totalAmount: payload.totalAmount,
   },

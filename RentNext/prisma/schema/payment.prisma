@@ -1,21 +1,11 @@
 model Payment {
-
-  id               String @id @default(uuid())
-
-  transactionId    String @unique
-
-  rentalRequestId  String @unique
-
-  rentalRequest    RentalRequest @relation(fields: [rentalRequestId], references: [id], onDelete: Cascade)
-
-  amount           Float
-
-  provider         PaymentProvider
-
-  status           PaymentStatus @default(PENDING)
-
-  paidAt           DateTime?
-
-  createdAt        DateTime @default(now())
-
+  id              String          @id @default(uuid())
+  transactionId   String          @unique
+  rentalRequestId String          @unique
+  amount          Float
+  provider        PaymentProvider
+  status          PaymentStatus   @default(PENDING)
+  paidAt          DateTime?
+  createdAt       DateTime        @default(now())
+  rentalRequest   RentalRequest   @relation(fields: [rentalRequestId], references: [id], onDelete: Cascade)
 }

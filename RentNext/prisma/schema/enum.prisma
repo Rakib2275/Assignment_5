@@ -1,8 +1,7 @@
-
 enum Role {
-  ADMIN
   TENANT
   LANDLORD
+  ADMIN
 }
 
 enum UserStatus {
