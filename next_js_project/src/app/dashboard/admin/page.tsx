@@ -1,42 +1,49 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useAuth } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
-import { Users, Home, FileText, BarChart3, Ban } from "lucide-react";
+import { Users, Home, FileText, Ban } from "lucide-react";
+import Link from "next/link";
 import type { User, Property, RentalRequest } from "@/types/index";
 
 export default function AdminDashboard() {
-  const { user } = useAuth();
   const [allUsers, setAllUsers] = useState<User[]>([]);
   const [allProperties, setAllProperties] = useState<Property[]>([]);
   const [allRequests, setAllRequests] = useState<RentalRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
+  async function fetchData() {
     try {
       setLoading(true);
-      const [usersRes, propsRes, reqRes] = await Promise.all([
+      const results = await Promise.allSettled([
         api.get<User[]>("/admin/users"),
         api.get<Property[]>("/admin/properties"),
         api.get<RentalRequest[]>("/admin/rentals"),
       ]);
-      setAllUsers(usersRes.data || []);
-      setAllProperties(propsRes.data || []);
-      setAllRequests(reqRes.data || []);
-    } catch (error) {
-      toast.error("Failed to load data");
+
+      const [usersResult, propertiesResult, requestsResult] = results;
+      if (usersResult.status === "fulfilled") setAllUsers(usersResult.value.data || []);
+      if (propertiesResult.status === "fulfilled") {
+        setAllProperties(propertiesResult.value.data || []);
+      }
+      if (requestsResult.status === "fulfilled") {
+        setAllRequests(requestsResult.value.data || []);
+      }
+
+      if (results.some((result) => result.status === "rejected")) {
+        toast.error("Some admin data could not be loaded");
+      }
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   const handleToggleBan = async (userId: string, isBlocked: boolean) => {
     try {
@@ -47,7 +54,7 @@ export default function AdminDashboard() {
         allUsers.map((u) => (u.id === userId ? { ...u, isBlocked: !isBlocked } : u))
       );
       toast.success(isBlocked ? "User unbanned" : "User banned");
-    } catch (error) {
+    } catch {
       toast.error("Failed to update user status");
     }
   };
@@ -132,6 +139,78 @@ export default function AdminDashboard() {
                 <FileText className="h-8 w-8 text-orange-600" />
               </div>
             </div>
+          </div>
+
+          {/* Properties Management */}
+          <div className="rounded-lg bg-white shadow-sm p-6 mb-8">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-bold text-slate-900">Properties</h2>
+              <Link
+                href="/properties"
+                className="text-sm font-medium text-blue-600 hover:text-blue-700"
+              >
+                Browse properties
+              </Link>
+            </div>
+
+            {loading ? (
+              <div className="text-center py-8">Loading properties...</div>
+            ) : allProperties.length > 0 ? (
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="border-b border-slate-200">
+                    <tr>
+                      <th className="px-4 py-3 text-left text-sm font-semibold text-slate-900">
+                        Property
+                      </th>
+                      <th className="px-4 py-3 text-left text-sm font-semibold text-slate-900">
+                        Location
+                      </th>
+                      <th className="px-4 py-3 text-left text-sm font-semibold text-slate-900">
+                        Type
+                      </th>
+                      <th className="px-4 py-3 text-left text-sm font-semibold text-slate-900">
+                        Price
+                      </th>
+                      <th className="px-4 py-3 text-left text-sm font-semibold text-slate-900">
+                        Status
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {allProperties.map((property) => (
+                      <tr key={property.id} className="border-b border-slate-100 hover:bg-slate-50">
+                        <td className="px-4 py-3 text-sm font-medium text-slate-900">
+                          <Link href={`/properties/${property.id}`} className="hover:text-blue-600">
+                            {property.title}
+                          </Link>
+                        </td>
+                        <td className="px-4 py-3 text-sm text-slate-600">
+                          {property.location}
+                        </td>
+                        <td className="px-4 py-3 text-sm text-slate-600">
+                          {property.propertyType}
+                        </td>
+                        <td className="px-4 py-3 text-sm text-slate-600">
+                          ৳{property.price.toLocaleString()}/mo
+                        </td>
+                        <td className="px-4 py-3 text-sm">
+                          <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                            property.isAvailable
+                              ? "bg-green-100 text-green-800"
+                              : "bg-slate-100 text-slate-700"
+                          }`}>
+                            {property.isAvailable ? "Available" : "Unavailable"}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="text-center text-slate-600 py-8">No properties found</p>
+            )}
           </div>
 
           {/* Users Management */}

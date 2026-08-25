@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 import PropertyCard from "@/components/properties/PropertyCard";
 import PropertyFilter from "@/components/properties/PropertyFilter";
 import type { Property } from "@/types/index";
@@ -8,6 +9,7 @@ import { api } from "@/lib/api";
 import { toast } from "sonner";
 
 export default function PropertiesPage() {
+  const { user, loading: authLoading } = useAuth();
   const [properties, setProperties] = useState<Property[]>([]);
   const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
@@ -18,8 +20,9 @@ export default function PropertiesPage() {
   });
 
   useEffect(() => {
+    if (authLoading) return;
     fetchProperties();
-  }, []);
+  }, [authLoading, user?.role]);
 
   useEffect(() => {
     applyFilters();
@@ -28,7 +31,10 @@ export default function PropertiesPage() {
   const fetchProperties = async () => {
     try {
       setLoading(true);
-      const response = await api.get<Property[]>("/properties");
+      const endpoint = user?.role?.toUpperCase() === "ADMIN"
+        ? "/admin/properties"
+        : "/properties";
+      const response = await api.get<Property[]>(endpoint);
       setProperties(response.data || []);
     } catch (error) {
       toast.error("Failed to load properties");

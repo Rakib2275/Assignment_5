@@ -20,6 +20,22 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function getUserFromToken(token: string): User | null {
+  try {
+    const payload = token.split(".")[1];
+    const decoded = JSON.parse(window.atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
+    if (!decoded.id || !decoded.name || !decoded.email || !decoded.role) return null;
+    return {
+      id: decoded.id,
+      name: decoded.name,
+      email: decoded.email,
+      role: decoded.role,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
@@ -45,8 +61,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setAuthToken(accessToken);
       setToken(accessToken);
 
-      const profileResponse = await api.get<{ profile: User }>("/auth/me");
-      const authenticatedUser = profileResponse.data?.profile;
+      const tokenUser = getUserFromToken(accessToken);
+      const authenticatedUser = tokenUser?.role === "ADMIN"
+        ? tokenUser
+        : (await api.get<{ profile: User }>("/auth/me")).data?.profile;
       if (!authenticatedUser) throw new Error("Unable to load your profile");
       setAuthUser(authenticatedUser);
       setUser(authenticatedUser);
