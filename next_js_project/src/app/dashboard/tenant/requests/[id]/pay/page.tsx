@@ -48,20 +48,23 @@ export default function PaymentPage() {
 
     setProcessing(true);
     try {
-      const response = await api.post<{ sessionUrl?: string; redirectUrl?: string }>("/payments/create", {
+      const response = await api.post<{ paymentUrl?: string; sessionId?: string; sessionUrl?: string; redirectUrl?: string }>("/payments/create", {
         rentalRequestId: request.id,
         amount: request.property?.price || 0,
         method: paymentMethod,
       });
 
-      // Redirect to payment gateway
-      if (paymentMethod === "STRIPE" && response.data?.sessionUrl) {
-        window.location.href = response.data.sessionUrl;
-      } else if (paymentMethod === "SSLCOMMERZ" && response.data?.redirectUrl) {
-        window.location.href = response.data.redirectUrl;
-      } else {
-        toast.error("Payment gateway URL not available");
+      const redirectUrl =
+        response.data?.paymentUrl ||
+        response.data?.sessionUrl ||
+        response.data?.redirectUrl;
+
+      if (redirectUrl) {
+        window.location.href = redirectUrl;
+        return;
       }
+
+      toast.error("Payment gateway URL not available");
     } catch (error: any) {
       toast.error(error.message || "Failed to initiate payment");
     } finally {
