@@ -1,4 +1,4 @@
-import { RentalStatus } from "../../../generated/prisma/enums";
+import { RentalStatus } from "../../types/prisma";
 import { prisma } from "../../lib/prisma";
 import { ICreateReview } from "./review.interface";
 

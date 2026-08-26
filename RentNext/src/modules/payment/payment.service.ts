@@ -1,4 +1,4 @@
-import { PaymentStatus, RentalStatus } from "../../../generated/prisma/enums";
+import { PaymentStatus, RentalStatus } from "../../types/prisma";
 import config from "../../config/index.js";
 import { prisma } from "../../lib/prisma";
 import stripe from "../../lib/stripe";

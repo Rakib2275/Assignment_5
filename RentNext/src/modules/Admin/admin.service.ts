@@ -1,4 +1,4 @@
-import { UserStatus } from "../../../generated/prisma/enums";
+import { UserStatus } from "../../types/prisma";
 import { prisma } from "../../lib/prisma";
 
 const getAllUsersFromDB = async () => {

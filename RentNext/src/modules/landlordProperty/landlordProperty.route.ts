@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { Role } from "../../../generated/prisma/enums";
+import { Role } from "../../types/prisma";
 import { auth } from "../../middlewares/auth";
 import { LandlordPropertyController } from "./landlordProperty.controller";
 

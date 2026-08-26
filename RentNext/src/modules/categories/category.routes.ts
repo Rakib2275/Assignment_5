@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { CategoryController } from "./category.controller";
 import { auth } from "../../middlewares/auth";
-import { Role } from "../../../generated/prisma/enums";
+import { Role } from "../../types/prisma";
 
 const router = Router();
 
