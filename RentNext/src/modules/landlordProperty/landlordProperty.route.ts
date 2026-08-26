@@ -22,4 +22,4 @@ router.delete("/properties/:id",auth(Role.LANDLORD),
 
 router.patch("/requests/:id", auth(Role.LANDLORD), LandlordPropertyController.updateRentalRequestStatus)
 
-export const LandlordPropertyRoutes = router;
+export const LandlordPropertyRoutes: Router = router;

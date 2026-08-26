@@ -16,4 +16,4 @@ router.get("/",auth(Role.TENANT),PaymentController.getMyPayments);
 
 router.get("/:id",auth(Role.TENANT),PaymentController.getSinglePayment);
 
-export const PaymentRoutes = router;
+export const PaymentRoutes: Router = router;

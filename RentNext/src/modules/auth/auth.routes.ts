@@ -8,8 +8,8 @@ const router = Router();
 router.post("/login", authController.loginUser);
 router.post("/register", authController.createUser);
 router.post("/refresh-token", authController.refreshAccessToken);
-router.get("/me", auth(Role.LANDLORD, Role.TENANT), authController.getMyProfile);
+router.get("/me", auth(), authController.getMyProfile);
 
 
 
-export const authRouters = router;
+export const authRouters: Router = router;

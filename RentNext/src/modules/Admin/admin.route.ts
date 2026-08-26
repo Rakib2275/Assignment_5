@@ -29,4 +29,4 @@ router.get(
   AdminController.getAllRentals
 );
 
-export const AdminRoutes = router;
+export const AdminRoutes: Router = router;

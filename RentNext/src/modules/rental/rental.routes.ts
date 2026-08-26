@@ -17,4 +17,4 @@ router.get("/:id",auth(Role.TENANT),
   RentalController.getSingleRentalRequest
 );
 
-export const RentalRoutes = router;
+export const RentalRoutes: Router = router;

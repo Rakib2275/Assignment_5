@@ -47,8 +47,8 @@ const createPaymentIntoDB = async (rentalRequestId: string,tenantId: string) => 
       },
     ],
 
-    success_url: `${config.app_url}/payment-success`,
-    cancel_url: `${config.app_url}/payment-cancel`,
+    success_url: `${config.app_url}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${config.app_url}/payment/cancel?session_id={CHECKOUT_SESSION_ID}`,
 
     metadata: {
       rentalRequestId: rental.id,

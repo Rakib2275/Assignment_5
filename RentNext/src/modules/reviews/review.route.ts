@@ -8,4 +8,4 @@ const router = Router();
 
 router.post("/",auth(Role.TENANT),ReviewController.createReview)
 
-export const ReviewRoutes = router;
+export const ReviewRoutes: Router = router;

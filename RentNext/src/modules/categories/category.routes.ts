@@ -15,4 +15,4 @@ router.post(
   CategoryController.createCategory
 );
 
-export const CategoryRoutes = router;
+export const CategoryRoutes: Router = router;

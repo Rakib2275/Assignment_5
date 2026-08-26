@@ -5,6 +5,7 @@ import { sendResponse } from "../../utils/sendResponse";
 import httpStatus from "http-status";
 import { JwtPayload, SignOptions } from "jsonwebtoken";
 import config from "../../config/index.js";
+import { jwtUtils } from "../../utils/jwt";
 
 const loginUser = catchAsync(async(req: Request,res: Response, next: NextFunction) =>{
     const payload = req.body;
