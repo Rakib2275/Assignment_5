@@ -1,4 +1,4 @@
-import { PaymentStatus, RentalStatus } from "../../types/prisma";
+import { PaymentStatus, RentalStatus } from "@prisma/client";
 import config from "../../config/index.js";
 import { prisma } from "../../lib/prisma";
 import stripe from "../../lib/stripe";

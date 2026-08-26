@@ -1,7 +1,7 @@
 import express, { Router } from "express";
 import { PropertyController } from "./property.controller";
 import { auth } from "../../middlewares/auth";
-import { Role } from "../../types/prisma";
+import { Role } from "@prisma/client";
 
 const router = express.Router();
 

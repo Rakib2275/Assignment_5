@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { auth } from "../../middlewares/auth";
-import { Role } from "../../types/prisma";
+import { Role } from "@prisma/client";
 import { ReviewController } from "./review.controller";
 
 

@@ -1,4 +1,4 @@
-import { RentalStatus } from "../../types/prisma";
+import { RentalStatus } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import { ICreateProperty } from "./landlordProperty.interface";
 
