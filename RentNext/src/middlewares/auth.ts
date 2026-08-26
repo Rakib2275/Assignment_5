@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express"
-import { Role } from "../types/prisma"
+import { Role } from "@prisma/client"
 import { catchAsync } from "../utils/catchAsync"
 import { jwtUtils } from "../utils/jwt"
 import config from "../config/index.js"
