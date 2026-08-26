@@ -1,13 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { XCircle } from "lucide-react";
 
-export default function PaymentCancelPage() {
+function PaymentCancelContent() {
   const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session_id") || searchParams.get("sessionId");
-  const cancelled = searchParams.get("cancelled") === "true" || searchParams.get("status") === "cancelled";
+
+  const sessionId =
+    searchParams.get("session_id") ||
+    searchParams.get("sessionId");
+
+  const cancelled =
+    searchParams.get("cancelled") === "true" ||
+    searchParams.get("status") === "cancelled";
 
   return (
     <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
@@ -28,10 +35,19 @@ export default function PaymentCancelPage() {
           </p>
 
           <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-8 text-left">
-            <h2 className="font-bold text-yellow-900 mb-3">What Happened?</h2>
+            <h2 className="font-bold text-yellow-900 mb-3">
+              What Happened?
+            </h2>
+
             <ul className="text-yellow-800 space-y-2 list-disc list-inside">
-              <li>{cancelled ? "You cancelled the payment on the payment gateway" : "The payment was interrupted before confirmation"}</li>
+              <li>
+                {cancelled
+                  ? "You cancelled the payment on the payment gateway"
+                  : "The payment was interrupted before confirmation"}
+              </li>
+
               <li>Your session may have expired or timed out</li>
+
               <li>There may have been a payment processing error</li>
             </ul>
           </div>
@@ -43,6 +59,7 @@ export default function PaymentCancelPage() {
             >
               Back to Dashboard
             </Link>
+
             <Link
               href="/properties"
               className="rounded-lg border border-slate-200 px-8 py-3 font-semibold text-slate-700 hover:bg-slate-50"
@@ -53,5 +70,13 @@ export default function PaymentCancelPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function PaymentCancelPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <PaymentCancelContent />
+    </Suspense>
   );
 }
