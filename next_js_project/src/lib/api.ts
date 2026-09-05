@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getAuthToken } from "@/utils/auth";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/api` || "http://localhost:5000/api";
 
 export interface ApiResponse<T = any> {
   success: boolean;
